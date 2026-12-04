@@ -1,0 +1,20 @@
+# helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring -f k8s/prometheus-values.yaml
+prometheus:
+  prometheusSpec:
+    retention: 3d
+    ruleSelectorNilUsesHelmValues: false
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          accessModes: ["ReadWriteOnce"]
+          resources: { requests: { storage: 8Gi } }
+grafana:
+  adminPassword: "ChangeMe-shopops"   # lab only, never reuse a real password
+  persistence:
+    enabled: true
+    storageClassName: gp3
+    size: 2Gi
+  service: { type: LoadBalancer }
+alertmanager:
+  enabled: false   # saves memory on 2 x t3.medium

@@ -1,3 +1,19 @@
+# ShopOps - Retail store on Amazon EKS (AWS Academy Learner Lab)
+
+Automated deployment of the AWS Retail Store sample app (ui, catalog, cart, orders, checkout) on EKS:
+Terraform (VPC, EKS, ECR, DynamoDB, Lambda), Jenkins CI/CD (Docker, Trivy, ECR, kubectl), Prometheus/Grafana,
+CloudWatch -> SNS -> Lambda incident workflow. Only LabRole is used: no AWS keys in Git.
+
+| Path | Content |
+|---|---|
+| `terraform/*.tf`, `terraform/lambda/` | Infrastructure as Code (Learner Lab version) |
+| `Jenkinsfile` | CI/CD pipeline for the `ui` service |
+| `scripts/cleanup.sh` | Mandatory teardown + leftover check after each session |
+| `k8s/` | Namespaces, gp3 StorageClass, HPA, Prometheus values and rules |
+| `docs/shopops/RUNBOOK.md` | Step-by-step commands per session |
+
+(The rest of the repository is the original aws-containers/retail-store-sample-app.)
+
 ![Banner](./docs/images/banner.png)
 
 <div align="center">

@@ -1,0 +1,9 @@
+# Deliberately failing pod to trigger the alert. Delete it after the screenshot.
+apiVersion: v1
+kind: Pod
+metadata: { name: crashloop-test, namespace: retail }
+spec:
+  containers:
+    - name: crash
+      image: busybox
+      command: ["sh", "-c", "exit 1"]

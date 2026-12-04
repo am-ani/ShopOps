@@ -40,3 +40,13 @@ screenshots
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+terraform/backend.hcl
+terraform/terraform.tfvars
+terraform/lambda/*.zip
+*.tfstate
+*.tfstate.*
+.terraform/
+.aws/
+*.pem
+.env
