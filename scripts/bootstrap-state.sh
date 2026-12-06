@@ -15,6 +15,12 @@ aws dynamodb describe-table --table-name shopops-tflock --region $REGION >/dev/n
     --key-schema AttributeName=LockID,KeyType=HASH \
     --billing-mode PAY_PER_REQUEST --region $REGION
 
+# Incident reports bucket (kept out of Terraform on purpose, see terraform/main.tf)
+REPORTS="shopops-incident-reports-$ACCOUNT"
+aws s3api head-bucket --bucket "$REPORTS" 2>/dev/null || aws s3api create-bucket --bucket "$REPORTS" --region $REGION
+aws s3api put-public-access-block --bucket "$REPORTS" \
+  --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true || true
+
 cat > terraform/backend.hcl <<HCL
 bucket         = "$BUCKET"
 key            = "shopops/terraform.tfstate"

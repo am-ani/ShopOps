@@ -1,5 +1,5 @@
 # terraform/main.tf - AWS foundation adapted for Learner Lab (LabRole, no NAT gateway)
-# ECR, DynamoDB (carts + incidents), S3 reports, EKS cluster + nodes with LabRole.
+# ECR, DynamoDB (carts + incidents), EKS cluster + nodes with LabRole.
 # Other files of this folder: versions.tf, variables.tf, network.tf, jenkins.tf, observability.tf, outputs.tf
 
 data "aws_caller_identity" "me" {}
@@ -9,6 +9,9 @@ data "aws_iam_role" "lab_role" { name = "LabRole" }
 locals {
   name     = "shopops"
   services = ["ui", "catalog", "cart", "orders", "checkout"]
+  # Created by scripts/bootstrap-state.sh (CLI), NOT by Terraform: the Learner Lab security policy
+  # denies s3:GetBucketObjectLockConfiguration, which the aws_s3_bucket resource calls.
+  reports_bucket = "shopops-incident-reports-${data.aws_caller_identity.me.account_id}"
 }
 
 resource "aws_ecr_repository" "svc" {
@@ -48,11 +51,6 @@ resource "aws_dynamodb_table" "incidents" {
     name = "id"
     type = "S"
   }
-}
-
-resource "aws_s3_bucket" "reports" {
-  bucket        = "shopops-incident-reports-${data.aws_caller_identity.me.account_id}"
-  force_destroy = true
 }
 
 # ---------- EKS ----------
