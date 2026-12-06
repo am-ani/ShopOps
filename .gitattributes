@@ -5,3 +5,5 @@
 *.yml text eol=lf
 *.py text eol=lf
 Jenkinsfile text eol=lf
+mvnw text eol=lf
+gradlew text eol=lf

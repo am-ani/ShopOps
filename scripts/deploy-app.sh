@@ -24,7 +24,7 @@ kubectl patch configmap carts -n retail --type merge -p '{"data":{
   "AWS_ACCESS_KEY_ID":null,
   "AWS_SECRET_ACCESS_KEY":null}}'
 kubectl rollout restart deployment/carts -n retail
-
+kubectl scale deployment carts-dynamodb -n retail --replicas=0
 # Public access for the UI (may already be a LoadBalancer)
 kubectl patch svc ui -n retail -p '{"spec":{"type":"LoadBalancer"}}'
 
