@@ -25,11 +25,15 @@ pipeline {
     }
     stage('Deploy to Amazon EKS') {
       steps {
-        sh """
-          aws eks update-kubeconfig --name ${CLUSTER} --region ${AWS_REGION}
-          kubectl set image deployment/ui '*=${ECR_REPO}:${BUILD_NUMBER}' -n retail
-          kubectl rollout status deployment/ui -n retail --timeout=180s
-        """
+        // Kubeconfig of the 'jenkins-deployer' service account (see scripts/jenkins-kubeconfig.sh),
+        // stored as a Jenkins "Secret file" credential. LabRole cannot be used here: the cluster
+        // creator in Learner Lab is the voclabs role, so LabRole has no Kubernetes admin rights.
+        withCredentials([file(credentialsId: 'kubeconfig-eks', variable: 'KUBECONFIG')]) {
+          sh """
+            kubectl set image deployment/ui '*=${ECR_REPO}:${BUILD_NUMBER}' -n retail
+            kubectl rollout status deployment/ui -n retail --timeout=180s
+          """
+        }
       }
     }
   }
